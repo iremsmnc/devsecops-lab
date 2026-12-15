@@ -1,0 +1,27 @@
+
+name: Bandit Python Güvenlik Taraması
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  bandit:
+    name: Python Güvenlik Analizi
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Bandit kur
+        run: pip install bandit
+
+      - name: Python kodunu tara
+        run: bandit -r . -x ./.git
