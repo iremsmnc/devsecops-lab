@@ -1,13 +1,13 @@
 DevSecOps Lab
-About the Project
+Project Overview
 
-DevSecOps Lab is a Python Flask-based web application designed to demonstrate the integration of automated security testing into a CI/CD pipeline using GitHub Actions.
+This project demonstrates a basic DevSecOps pipeline by integrating automated security scanning tools into a Python Flask application using GitHub Actions.
 
-The project integrates multiple security tools to identify vulnerabilities, exposed secrets, and configuration issues.
+The goal is to identify security vulnerabilities in source code, dependencies, Docker configurations, and web applications.
 
 Technologies Used
 
-Python 3.11
+Python
 Flask
 SQLite
 Docker
@@ -17,19 +17,9 @@ Security Tools
 
 Tool	Purpose
 Bandit	Python code security analysis
-Trivy	Dependency and configuration scanning
 Gitleaks	Secret detection
+Trivy	Dependency and container security scanning
 OWASP ZAP	Web application security testing
-CI/CD Pipeline
-
-GitHub Actions automatically runs security scans when code is pushed to the repository or a pull request is created.
-
-The pipeline includes:
-
-Static Application Security Testing (SAST)
-Dependency vulnerability scanning
-Secret detection
-Dynamic Application Security Testing (DAST)
 Project Structure
 
 
@@ -38,17 +28,33 @@ devsecops-lab/
 ├── .github/
 │   └── workflows/
 │       ├── bandit.yml
-│       ├── trivy.yml
 │       ├── gitleaks.yml
+│       ├── trivy.yml
 │       └── zap.yml
 ├── app.py
-├── requirements.txt
 ├── Dockerfile
+├── requirements.txt
 └── README.md
-Security Results
+Automated Security Pipeline
 
-All four security workflows have completed successfully in GitHub Actions.
+GitHub Actions automatically runs security scans when changes are pushed to the repository or a pull request is created.
 
-Project Goal
+Scan Results
 
-The main goal of this project is to demonstrate how security testing can be integrated into the software development lifecycle through automated DevSecOps practices.
+The security workflows have been executed successfully.
+
+Bandit: Completed
+Gitleaks: Completed
+Trivy: Completed
+OWASP ZAP: Completed
+Note: Successful workflow execution does not necessarily mean that the application is completely vulnerability-free.
+
+Learning Objectives
+
+Understanding DevSecOps principles
+Integrating security tools into CI/CD pipelines
+Automating security testing
+Identifying application and dependency vulnerabilities
+Author
+
+DevSecOps Lab – Learning Project
