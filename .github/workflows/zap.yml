@@ -1,0 +1,44 @@
+
+name: OWASP ZAP Güvenlik Taraması
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  zap:
+    name: Web Uygulaması Güvenlik Testi
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Gerekli paketleri kur
+        run: pip install -r requirements.txt
+
+      - name: Flask uygulamasını başlat
+        run: |
+          nohup python app.py > app.log 2>&1 &
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:5000/; then
+              echo "Uygulama hazır."
+              exit 0
+            fi
+            sleep 2
+          done
+          cat app.log
+          exit 1
+
+      - name: OWASP ZAP Baseline Taraması
+        uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: 'http://127.0.0.1:5000'
+          fail_action: false
+          allow_issue_writing: false
