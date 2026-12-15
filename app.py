@@ -3,7 +3,7 @@ from flask import Flask, request
 
 app = Flask(__name__)
 
-API_KEY = "9f8e7d6c5b4a39281716f5e4d3c2b1a0"
+API_KEY = "9f8e7d6c5b4a39281716f5e4d3c2b1a1"
 
 
 def init_db():
