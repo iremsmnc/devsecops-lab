@@ -2,9 +2,20 @@
 import os
 import sqlite3
 from flask import Flask, request
-
+from werkzeug.middleware.proxy_fix import ProxyFix
+from flask import make_response
 app = Flask(__name__)
-
+@app.after_request
+def security_headers(response):
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Content-Security-Policy"] = "default-src 'self'; frame-ancestors 'none'"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+    response.headers["Cross-Origin-Embedder-Policy"] = "require-corp"
+    response.headers["Cache-Control"] = "no-store"
+    response.headers["Server"] = "DevSecOps-Lab"
+    return response
 
 def init_db():
     conn = sqlite3.connect("lab.db")
